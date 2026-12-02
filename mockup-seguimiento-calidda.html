@@ -22,7 +22,7 @@ body{margin:0;font:16px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);backgr
 .legend li{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 14px;font-size:15px}
 .legend b{display:block}
 .dot{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
-.note{font-size:13px;color:#cfeefb;margin-top:22px}
+.note{font-size:11px;color:#cfeefb;opacity:.6;margin-top:18px}
 .brand{display:inline-flex;align-items:center;background:#fff;border-radius:12px;padding:6px 12px;box-shadow:0 2px 8px rgba(4,24,60,.12)}
 .brand img{display:block;width:auto}
 .phone{width:390px;height:812px;border-radius:52px;background:#0d1626;padding:12px;box-shadow:0 30px 60px rgba(4,24,60,.45)}
@@ -96,9 +96,9 @@ input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,16
     <h1>Sigue tu conexión de gas natural con tu DNI</h1>
     <p>El cliente ingresa con el DNI del titular y ve en qué etapa está su conexión, quién la atiende y cuánto falta. Funcionaría en la app de Cálidda y en su página web.</p>
     <ul class="legend">
-      <li><span class="dot" style="background:var(--ok)"></span><span><b>Verde · completada</b>Contrato y aprobación</span></li>
-      <li><span class="dot" style="background:var(--wait)"></span><span><b>Amarillo · en curso</b>Instalación con InRedGas</span></li>
-      <li><span class="dot" style="background:var(--stop)"></span><span><b>Rojo · pendiente</b>Conexión, gasodomésticos y habilitación</span></li>
+      <li><span class="dot" style="background:var(--ok)"></span><span><b>Verde · completada</b></span></li>
+      <li><span class="dot" style="background:var(--wait)"></span><span><b>Amarillo · en curso</b></span></li>
+      <li><span class="dot" style="background:var(--stop)"></span><span><b>Rojo · pendiente</b></span></li>
     </ul>
     <p class="note">Mockup con datos simulados. Escribe cualquier DNI y nombre en el teléfono y pulsa Ingresar.</p>
   </section>
@@ -141,7 +141,7 @@ input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,16
         </div>
         <h3 class="sec">Etapas de tu conexión</h3>
         <ol class="steps" id="steps"></ol>
-        <p class="foot">Datos simulados para el mockup. Te avisaremos por SMS y WhatsApp cuando cambie de etapa.</p>
+        <div style="height:24px"></div>
       </div>
     </div>
   </div>
