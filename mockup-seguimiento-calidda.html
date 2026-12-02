@@ -1,0 +1,200 @@
+<title>Seguimiento de conexión Cálidda</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a customer-facing app mock-up, calm and clear
+   IDEA a parcel-tracking screen (like courier apps) applied to a gas connection, read as a traffic light
+   PICTURE the phone itself: DNI login, then six stages coloured green / amber / red
+   COLOUR Cálidda cyan #00a0df and deep blue #0b3a82 on white; semáforo green, amber, red
+   TYPE Figtree 800 for titles + Figtree for text
+   LAYOUT laptop: short intro left, phone right; phone: the app fills the screen with no frame */
+:root{color-scheme:light;--cyan:#00a0df;--cyan2:#5cc6ef;--blue:#0b3a82;--ink:#10233f;--soft:#5b6b82;--line:#e3ebf3;--app:#f3f8fc;--ok:#1e9e4a;--okbg:#e5f6ea;--wait:#f2a900;--waitbg:#fff5d9;--stop:#e0362f;--stopbg:#fde8e7}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;font:16px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#00a0df 0%,#0a7fc4 55%,#0b3a82 100%);overflow-x:clip}
+.page{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,72px);align-items:center;max-width:1180px;margin:0 auto;padding-block:40px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.intro{color:#fff;max-width:460px}
+.intro h1{font-size:clamp(34px,4.2vw,50px);line-height:1.05;letter-spacing:-.02em;margin:18px 0 14px;font-weight:800}
+.intro p{font-size:17px;margin:0 0 22px;color:#e6f6fd}
+.legend{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.legend li{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 14px;font-size:15px}
+.legend b{display:block}
+.dot{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.note{font-size:13px;color:#cfeefb;margin-top:22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:26px;letter-spacing:-.01em}
+.phone{width:390px;height:812px;border-radius:52px;background:#0d1626;padding:12px;box-shadow:0 30px 60px rgba(4,24,60,.45)}
+.screen{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:var(--app);display:flex;flex-direction:column}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:30px;border-radius:20px;background:#0d1626;z-index:3}
+.status{height:48px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:6px 28px 0;font-size:14px;font-weight:700;color:#fff;background:var(--cyan)}
+.status span:last-child{letter-spacing:2px}
+.view{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+/* login */
+.hero{background:linear-gradient(180deg,var(--cyan) 0%,#0a86cf 100%);color:#fff;padding:22px 24px 70px;position:relative}
+.hero .brand{font-size:24px}
+.hero h2{font-size:28px;line-height:1.1;letter-spacing:-.02em;margin:26px 0 8px;font-weight:800}
+.hero p{margin:0;color:#e3f5fd;font-size:15px}
+.card{background:#fff;border-radius:20px;box-shadow:0 8px 24px rgba(11,58,130,.10);border:1px solid var(--line)}
+.form{margin:-46px 18px 0;padding:22px 20px;position:relative}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+input{width:100%;font:16px Figtree,sans-serif;padding:13px 14px;border:1.5px solid #c9d7e6;border-radius:12px;color:var(--ink);background:#fbfdff;margin-bottom:16px}
+input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,160,223,.2)}
+.btn{width:100%;border:0;border-radius:14px;background:var(--blue);color:#fff;font:700 17px Figtree,sans-serif;padding:15px;cursor:pointer}
+.btn:hover{background:#0a3070}
+.btn:active{transform:translateY(1px)}
+.err{color:var(--stop);font-size:14px;margin:-8px 0 12px;min-height:0}
+.sample{display:block;margin:14px auto 0;background:none;border:0;color:var(--cyan);font:600 14px Figtree,sans-serif;cursor:pointer;text-decoration:underline}
+.help{padding:18px 26px;font-size:13px;color:var(--soft);text-align:center}
+/* tracking */
+.top{background:var(--cyan);color:#fff;padding:12px 20px 64px;display:flex;justify-content:space-between;align-items:center}
+.top .brand{font-size:21px}
+.out{background:rgba(255,255,255,.18);border:0;color:#fff;font:600 14px Figtree,sans-serif;border-radius:20px;padding:7px 14px;cursor:pointer}
+.sum{margin:-50px 16px 0;padding:18px 18px 16px;text-align:center}
+.hi{font-size:15px;color:var(--soft);margin:0}
+.state{display:inline-flex;align-items:center;gap:8px;margin:8px 0 4px;font-size:24px;font-weight:800;letter-spacing:-.01em;color:#b37d00}
+.code{font-weight:700;color:var(--stop);font-size:15px;margin:0}
+.since{font-size:13px;color:var(--soft);margin:2px 0 12px}
+.bar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.bar i{height:8px;border-radius:4px}
+.barl{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:6px}
+.sec{font-weight:800;font-size:17px;margin:20px 20px 10px}
+.steps{list-style:none;margin:0 16px;padding:0}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;position:relative;padding-bottom:14px}
+.step::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:3px;border-radius:2px;background:var(--c2,#d7e0ea)}
+.step:last-child::before{display:none}
+.ball{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;background:var(--c);box-shadow:0 0 0 4px var(--cbg)}
+.cur .ball{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px var(--cbg)}}
+@media(prefers-reduced-motion:reduce){.cur .ball{animation:none}}
+.body{background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 14px;border-left:5px solid var(--c)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.name{font-weight:800;font-size:16px}
+.chip{font-size:13px;font-weight:700;border-radius:20px;padding:2px 10px;background:var(--cbg);color:var(--cd);white-space:nowrap}
+.desc{font-size:14px;color:var(--soft);margin:3px 0 0}
+.when{font-size:13px;color:var(--ink);margin:4px 0 0;font-weight:600}
+.irg{margin-top:12px;background:var(--waitbg);border-radius:12px;padding:12px}
+.irg h4{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:8px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:14px;margin:0}
+.kv dt{color:var(--soft)}
+.kv dd{margin:0;font-weight:700}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.acts a{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-weight:700;font-size:14px;border-radius:12px;padding:10px;color:#fff;background:var(--blue)}
+.acts a.wa{background:#1e9e4a}
+.foot{font-size:12.5px;color:var(--soft);text-align:center;padding:8px 24px 26px}
+.g{--c:var(--ok);--cbg:var(--okbg);--cd:#13703a}
+.a{--c:var(--wait);--cbg:var(--waitbg);--cd:#8a5d00}
+.r{--c:var(--stop);--cbg:var(--stopbg);--cd:#a8221c}
+@media(max-width:900px){.page{grid-template-columns:1fr;justify-items:center}.intro{max-width:560px;text-align:left}}
+@media(max-width:460px){body{background:var(--app)}.page{padding:0;display:block;min-height:100%}.intro{display:none}.phone{width:100%;height:100svh;border-radius:0;padding:0;box-shadow:none;background:none}.screen{border-radius:0}.notch{display:none}.status{display:none}}
+</style>
+
+<main class="page">
+  <section class="intro">
+    <div class="brand"><svg class="logo" width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"></svg>Cálidda</div>
+    <h1>Sigue tu conexión de gas natural con tu DNI</h1>
+    <p>El cliente ingresa con el DNI del titular y ve en qué etapa está su conexión, quién la atiende y cuánto falta. Funcionaría en la app de Cálidda y en su página web.</p>
+    <ul class="legend">
+      <li><span class="dot" style="background:var(--ok)"></span><span><b>Verde · completada</b>Contrato y aprobación</span></li>
+      <li><span class="dot" style="background:var(--wait)"></span><span><b>Amarillo · en curso</b>Instalación con InRedGas</span></li>
+      <li><span class="dot" style="background:var(--stop)"></span><span><b>Rojo · pendiente</b>Conexión, gasodomésticos y habilitación</span></li>
+    </ul>
+    <p class="note">Mockup con datos simulados. Escribe cualquier DNI y nombre en el teléfono y pulsa Ingresar.</p>
+  </section>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="notch"></div>
+      <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+
+      <div class="view" id="login">
+        <div class="hero">
+          <div class="brand"><svg class="logo" width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"></svg>Cálidda</div>
+          <h2>¿En qué va mi conexión?</h2>
+          <p>Ingresa con el DNI del titular del contrato.</p>
+        </div>
+        <form class="card form" id="f" novalidate>
+          <label for="dni">DNI del titular</label>
+          <input id="dni" inputmode="numeric" maxlength="8" placeholder="8 dígitos" autocomplete="off">
+          <label for="nom">Nombre y apellido</label>
+          <input id="nom" placeholder="Ej. María Fernández" autocomplete="off">
+          <p class="err" id="err" hidden></p>
+          <button class="btn" type="submit">Ingresar</button>
+          <button class="sample" type="button" id="ej">Usar datos de ejemplo</button>
+        </form>
+        <p class="help">Mockup con datos simulados · cualquier DNI y nombre ingresan</p>
+      </div>
+
+      <div class="view" id="track" hidden>
+        <div class="top">
+          <div class="brand"><svg class="logo" width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"></svg>Cálidda</div>
+          <button class="out" id="salir" type="button">Salir</button>
+        </div>
+        <div class="card sum">
+          <p class="hi">Hola, <b id="uNom"></b> · DNI <span id="uDni"></span></p>
+          <div class="state"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f2a900" d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3-1-3 0-6 0-8z"/></svg>EN INSTALACIÓN</div>
+          <p class="code">Solicitud N° 2026-0048213</p>
+          <p class="since">Etapa 3 de 6 · desde el 01/12/26 a las 09:30</p>
+          <div class="bar" id="bar"></div>
+          <div class="barl"><span>Contrato</span><span>Habilitación</span></div>
+        </div>
+        <h3 class="sec">Etapas de tu conexión</h3>
+        <ol class="steps" id="steps"></ol>
+        <p class="foot">Datos simulados para el mockup. Te avisaremos por SMS y WhatsApp cuando cambie de etapa.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+{
+  const petals=[[-60,40,1],[-20,46,1.15],[20,40,.95],[70,30,.8],[115,30,.7],[160,28,.62],[205,28,.55],[250,30,.6],[295,34,.75]];
+  const leaf='M0 0C8-11 26-13 40 0C26 13 8 11 0 0Z';
+  const logo=petals.map(([a,r,s])=>`<path d="${leaf}" transform="translate(50 50) rotate(${a}) translate(${r*.35} 0) scale(${s*.85})" fill="#5fc8f2" fill-opacity=".9" style="mix-blend-mode:multiply"/>`).join('');
+  document.querySelectorAll('.logo').forEach(s=>{s.innerHTML=`<rect width="100" height="100" rx="22" fill="#fff"/><g>${logo.replace(/#5fc8f2/g,'#00a0df')}</g>`});
+
+  const STEPS=[
+    {n:'Contrato',d:'Firmaste tu contrato con la instaladora.',k:'g',chip:'Completada',w:'18/11/26'},
+    {n:'Aprobación',d:'Cálidda aprobó y registró tu contrato.',k:'g',chip:'Completada',w:'24/11/26'},
+    {n:'Instalación',d:'La instaladora construye la red interna de tu vivienda.',k:'a',chip:'En curso',w:'Inició el 01/12/26 · termina aprox. el 03/12/26',irg:true},
+    {n:'Conexión',d:'Cálidda construye la tubería que une tu casa a la red.',k:'r',chip:'Pendiente',w:''},
+    {n:'Gasodomésticos',d:'Coordinamos la entrega e instalación de tus equipos.',k:'r',chip:'Pendiente',w:''},
+    {n:'Habilitación',d:'Puesta en servicio con la instaladora y Cálidda.',k:'r',chip:'Pendiente',w:''}
+  ];
+  const ICON={g:'<svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    a:'<svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="#fff"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#fff"/></svg>'};
+  const TEL='+51 966 952 426', TELRAW='51966952426';
+  const line=k=>k==='g'?'var(--ok)':k==='a'?'linear-gradient(var(--wait),#d7e0ea)':'#d7e0ea';
+  document.getElementById('bar').innerHTML=STEPS.map(s=>`<i style="background:var(--${s.k==='g'?'ok':s.k==='a'?'wait':'stop'})${s.k==='r'?';opacity:.35':''}"></i>`).join('');
+  document.getElementById('steps').innerHTML=STEPS.map((s,i)=>`
+    <li class="step ${s.k}${s.k==='a'?' cur':''}" style="--c2:${i<2?(i===1?'linear-gradient(var(--ok),var(--wait))':'var(--ok)'):line(s.k)}">
+      <div class="ball">${ICON[s.k]||i+1}</div>
+      <div class="body">
+        <div class="row"><span class="name">${i+1}. ${s.n}</span><span class="chip">${s.chip}</span></div>
+        <p class="desc">${s.d}</p>
+        ${s.w?`<p class="when">${s.w}</p>`:''}
+        ${s.irg?`<div class="irg">
+          <h4><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#8a5d00" d="M3 21V9l9-6 9 6v12h-6v-7H9v7z"/></svg>A cargo de InRedGas</h4>
+          <dl class="kv"><dt>Tiempo estimado</dt><dd>2 días</dd><dt>Contacto</dt><dd style="white-space:nowrap">${TEL}</dd></dl>
+          <div class="acts"><a href="tel:+${TELRAW}">Llamar</a><a class="wa" href="https://wa.me/${TELRAW}" target="_blank" rel="noopener">WhatsApp</a></div>
+        </div>`:''}
+      </div>
+    </li>`).join('');
+
+  const $=id=>document.getElementById(id);
+  const dni=$('dni'),nom=$('nom'),err=$('err');
+  dni.addEventListener('input',()=>{dni.value=dni.value.replace(/\D/g,'').slice(0,8)});
+  $('ej').addEventListener('click',()=>{dni.value='45872316';nom.value='María Fernández';err.hidden=true});
+  $('f').addEventListener('submit',e=>{
+    e.preventDefault();
+    const d=dni.value.trim(),n=nom.value.trim();
+    if(d.length!==8){err.textContent='Ingresa un DNI de 8 dígitos.';err.hidden=false;dni.focus();return}
+    if(!n){err.textContent='Ingresa tu nombre.';err.hidden=false;nom.focus();return}
+    err.hidden=true;
+    $('uNom').textContent=n.split(/\s+/)[0];
+    $('uDni').textContent=d;
+    $('login').hidden=true;$('track').hidden=false;$('track').scrollTop=0;
+  });
+  $('salir').addEventListener('click',()=>{$('track').hidden=true;$('login').hidden=false});
+}
+</script>
